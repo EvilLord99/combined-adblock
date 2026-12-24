@@ -9,6 +9,7 @@ SOURCES = {
     "StevenBlack": "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling-social/hosts",
     "GoodbyeAds": "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Formats/GoodbyeAds-AdBlock-Filter.txt",
     "AdGuard DNS": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+    "Anti-Adblock": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
 }
 
 OUTPUT = Path("docs/combined.txt")
