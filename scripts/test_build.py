@@ -43,9 +43,30 @@ example.com#%#//scriptlet('abort-on-property-read', 'foo')
     def test_ignores_comments_and_malformed_rows(self):
         self.assertEqual(parse_rules("! comment\n# comment\nnot a rule\n"), [])
 
-    def test_extracts_domains_from_simple_domain_rules(self):
-        rules = ["||ads.example.com^", "||cdn.example.org^", "||example.com/path$script"]
-        self.assertEqual(extract_domains(rules), ["ads.example.com", "cdn.example.org"])
+    def test_extracts_only_blocking_domains(self):
+        rules = [
+            "||ads.example.com^",
+            "||cdn.example.org^",
+            "@@||safe.example.com^",
+            "||example.com/path$script",
+            "example.com##.ad",
+            "@@||allowed.example.net^$document",
+        ]
+        self.assertEqual(
+            extract_domains(rules),
+            ["ads.example.com", "cdn.example.org"],
+        )
+
+    def test_allowlist_never_becomes_a_blocking_domain(self):
+        rules = parse_rules("@@||safe.example.com^\n||blocked.example.com^\n")
+        self.assertEqual(extract_domains(rules), ["blocked.example.com"])
+
+    def test_hosts_entries_are_extracted_as_domains(self):
+        rules = parse_rules("0.0.0.0 ads.example.com tracker.example.org\n")
+        self.assertEqual(
+            extract_domains(rules),
+            ["ads.example.com", "tracker.example.org"],
+        )
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Combined Adblock
 
-Automatically generated combined adblocking filters from six upstream sources.
+Automatically generated combined adblocking filters from ten upstream sources.
 
 ## Subscription URLs
 
@@ -21,6 +21,10 @@ Sources are configured in [`config/sources.json`](config/sources.json):
 4. GoodbyeAds
 5. AdGuard DNS
 6. EasyList Anti-Adblock
+7. URLhaus (malicious URLs/domains)
+8. HaGeZi Threat Intelligence Feeds (TIF)
+9. uBlock Origin Badware Risks
+10. AdGuard Annoyances
 
 Only sources with `"enabled": true` are included. Each source has a `min_rules` safeguard to prevent an empty or unexpectedly tiny download from replacing the published files.
 
@@ -48,6 +52,8 @@ The workflow runs parser tests, downloads all enabled sources, validates the res
 - Deduplicates rules case-insensitively while preserving first-seen order.
 - Retains network rules, exceptions and cosmetic filters such as `##`, `#@#`, `#$#`, `#?#` and `#%#`.
 - Converts hosts-file entries and plain domains into standard `||domain^` rules.
+- Extracts only blocking domain rules into `domains.txt`; allowlist exceptions (`@@`) are excluded.
+- Keeps cosmetic and annoyance rules in `combined.txt`, not in `domains.txt`.
 - Retries transient download failures and limits source download size.
 - Rejects sources below their configured minimum rule count.
 - Stops if a source with a sufficiently large previous baseline suddenly loses more than 60% of its parsed rules.

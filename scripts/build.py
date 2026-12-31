@@ -149,14 +149,25 @@ def load_previous_stats() -> dict[str, Any]:
 
 
 def extract_domains(rules: list[str]) -> list[str]:
+    """Extract only blocking domain rules; never turn allowlist rules into blocks.
+
+    Domain output intentionally excludes exceptions, cosmetic filters, URL/path
+    rules, and advanced rules that cannot be represented safely as DNS domains.
+    """
     domains: set[str] = set()
     for rule in rules:
-        candidate = rule[2:] if rule.startswith("@@||") else rule
-        match = DOMAIN_RULE_RE.match(candidate)
-        if match:
-            host = match.group(1).lower().strip(".")
-            if DOMAIN_RE.fullmatch(host):
-                domains.add(host)
+        # An exception is an allow rule. It must never enter a blocking domain list.
+        if rule.startswith("@@"):
+            continue
+
+        match = DOMAIN_RULE_RE.match(rule)
+        if not match:
+            continue
+
+        host = match.group(1).lower().strip(".")
+        if DOMAIN_RE.fullmatch(host):
+            domains.add(host)
+
     return sorted(domains)
 
 
