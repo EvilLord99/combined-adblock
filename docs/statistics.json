@@ -1,44 +1,43 @@
 {
-  "generated_at": null,
-  "baseline_imported": true,
-  "total_unique_rules": 753318,
-  "total_domains": 752361,
+  "generated_at": "2026-12-31T17:27:10+00:00",
+  "total_unique_rules": 754237,
+  "total_domains": 752810,
   "sources": {
     "OISD Big": {
       "url": "https://big.oisd.nl/",
-      "parsed_rules": 220766,
-      "new_unique_rules": 220766,
+      "parsed_rules": 220790,
+      "new_unique_rules": 220790,
       "duplicates_removed": 0
     },
     "HaGeZi Pro": {
       "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt",
       "parsed_rules": 242395,
-      "new_unique_rules": 141901,
-      "duplicates_removed": 100494
+      "new_unique_rules": 141924,
+      "duplicates_removed": 100471
     },
     "StevenBlack": {
       "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling-social/hosts",
-      "parsed_rules": 98370,
-      "new_unique_rules": 71109,
-      "duplicates_removed": 27261
+      "parsed_rules": 98935,
+      "new_unique_rules": 71420,
+      "duplicates_removed": 27515
     },
     "GoodbyeAds": {
       "url": "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Formats/GoodbyeAds-AdBlock-Filter.txt",
       "parsed_rules": 277801,
-      "new_unique_rules": 236321,
-      "duplicates_removed": 41480
+      "new_unique_rules": 236322,
+      "duplicates_removed": 41479
     },
     "AdGuard DNS": {
       "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
-      "parsed_rules": 212818,
-      "new_unique_rules": 82841,
-      "duplicates_removed": 129977
+      "parsed_rules": 213080,
+      "new_unique_rules": 82959,
+      "duplicates_removed": 130121
     },
     "Anti-Adblock": {
       "url": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
-      "parsed_rules": 2521,
-      "new_unique_rules": 380,
-      "duplicates_removed": 2141
+      "parsed_rules": 2971,
+      "new_unique_rules": 822,
+      "duplicates_removed": 2149
     }
   }
 }
