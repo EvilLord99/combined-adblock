@@ -2,16 +2,21 @@ name: Update Combined Adblock Filters
 
 on:
   schedule:
+    # 02:30 UTC = 08:00 India Standard Time
     - cron: "30 2 * * *"
-
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: combined-adblock-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -20,17 +25,22 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.12"
 
-      - name: Generate combined filter
+      - name: Run parser tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Generate combined filters
         run: python scripts/build.py
 
-      - name: Commit updated filter
+      - name: Commit updated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/combined.txt
-          git diff --cached --quiet || (
+          git add docs/combined.txt docs/domains.txt docs/statistics.json reports/update-report.md
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+          else
             git commit -m "Update combined adblock filters"
             git push
-          )
+          fi

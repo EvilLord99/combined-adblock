@@ -1,0 +1,44 @@
+{
+  "generated_at": null,
+  "baseline_imported": true,
+  "total_unique_rules": 753318,
+  "total_domains": 752361,
+  "sources": {
+    "OISD Big": {
+      "url": "https://big.oisd.nl/",
+      "parsed_rules": 220766,
+      "new_unique_rules": 220766,
+      "duplicates_removed": 0
+    },
+    "HaGeZi Pro": {
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt",
+      "parsed_rules": 242395,
+      "new_unique_rules": 141901,
+      "duplicates_removed": 100494
+    },
+    "StevenBlack": {
+      "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling-social/hosts",
+      "parsed_rules": 98370,
+      "new_unique_rules": 71109,
+      "duplicates_removed": 27261
+    },
+    "GoodbyeAds": {
+      "url": "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Formats/GoodbyeAds-AdBlock-Filter.txt",
+      "parsed_rules": 277801,
+      "new_unique_rules": 236321,
+      "duplicates_removed": 41480
+    },
+    "AdGuard DNS": {
+      "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "parsed_rules": 212818,
+      "new_unique_rules": 82841,
+      "duplicates_removed": 129977
+    },
+    "Anti-Adblock": {
+      "url": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
+      "parsed_rules": 2521,
+      "new_unique_rules": 380,
+      "duplicates_removed": 2141
+    }
+  }
+}

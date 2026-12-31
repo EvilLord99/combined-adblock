@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "name": "OISD Big",
+      "url": "https://big.oisd.nl/",
+      "enabled": true,
+      "min_rules": 1000
+    },
+    {
+      "name": "HaGeZi Pro",
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt",
+      "enabled": true,
+      "min_rules": 1000
+    },
+    {
+      "name": "StevenBlack",
+      "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling-social/hosts",
+      "enabled": true,
+      "min_rules": 1000
+    },
+    {
+      "name": "GoodbyeAds",
+      "url": "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Formats/GoodbyeAds-AdBlock-Filter.txt",
+      "enabled": true,
+      "min_rules": 1000
+    },
+    {
+      "name": "AdGuard DNS",
+      "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "enabled": true,
+      "min_rules": 1000
+    },
+    {
+      "name": "Anti-Adblock",
+      "url": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
+      "enabled": true,
+      "min_rules": 100
+    }
+  ]
+}
